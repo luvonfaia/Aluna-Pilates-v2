@@ -210,3 +210,7 @@ Fixed 3-pill bar centered at bottom. Pills: Phone, **Rezervă (GMA)**, WhatsApp.
 
 ## Mobile responsiveness
 The Navbar has a hamburger menu for mobile. Per global instructions, `benefit-list` must remain inside its parent container and be responsive on mobile and tablet — check this whenever modifying any benefit list section (especially the "Why Aluna?" card in `ScheduleSection`).
+
+##Deployment
+Always make the repository back to public visibility before pushing changes to github then go back to prive
+after the deployment is succesfuly done. Remind the user that everytime before commits and push.
