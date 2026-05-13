@@ -43,12 +43,12 @@ Single-page app — all main content lives under `/` (Home). Other routes are se
 | `*` | `NotFound` | 404 page |
 
 ### Home page sections (in order)
-1. **Hero** — full-screen video background (`/intro.mp4`), animated headline/subtitle, two CTA buttons (**Rezervă → GMA** / Tarife), animated 10% opening offer badge with gold shimmer
+1. **Hero** — full-screen video background (`/intro.mp4`), animated headline/subtitle, two CTA buttons (**Rezervă → GMA** / Tarife)
 2. **WaveTransition** — WebGL canvas wave that rises between hero and philosophy on scroll
 3. **Philosophy** — centered quote section with lazy-loaded 3D torus rings (Three.js/R3F, scroll-scrubbed opacity/rotation)
 4. **About** — two-column text section with closing pull-quote (`id="about"`)
 5. **ScheduleSection** — opening hours + "Why Aluna?" benefits list, GSAP scroll-scrub animations, **"Rezervă Locul" → GMA** button below promo banner (`id="schedule"`)
-6. **PricingSection** — Individual + Semi-Private pricing cards with scroll-scrub sweep animations (desktop: left/right; mobile: vertical), 10% opening offer block with **"Rezervă" → GMA** button (`id="pricing"`)
+6. **PricingSection** — Individual + Semi-Private pricing cards with scroll-scrub sweep animations (desktop: left/right; mobile: vertical), **"Rezervă" → GMA** button (`id="pricing"`)
 7. **ReviewsSection** — auto-advancing carousel of 13 Google reviews, dot indicators, prev/next controls (`id="reviews"`)
 8. **LocationSection** — Google Maps embed, info card (desktop: overlay on map; mobile: below map)
 
@@ -102,15 +102,15 @@ src/
 │   ├── motion.ts                  # Reusable Framer Motion variants
 │   └── analytics.ts               # Analytics helpers (trackModalOpen/Close, etc.)
 ├── config/
-│   └── formConfig.ts              # EmailJS config, form field definitions
+│   └── formConfig.ts              # EmailJS config, GMA_BOOKING_URL constant
 ├── pages/
-│   ├── Home.tsx
-│   ├── Classes.tsx
-│   ├── Gallery.tsx
-│   ├── Contact.tsx
+│   ├── Home.tsx                   # Hero h1 hidden on mobile (hidden md:block)
+│   ├── Classes.tsx                # Unused — /classes redirects to /
+│   ├── Gallery.tsx                # Per-page title + description via Helmet
+│   ├── Contact.tsx                # Per-page title + description via Helmet
 │   ├── NotFound.tsx
-│   ├── CookiePolicy.tsx
-│   └── PrivacyPolicy.tsx
+│   ├── CookiePolicy.tsx           # noindex, nofollow
+│   └── PrivacyPolicy.tsx          # noindex, nofollow
 └── locales/
     ├── ro.json                    # Romanian (default language)
     └── en.json                    # English
@@ -160,7 +160,6 @@ External booking platform URL is defined once in `src/config/formConfig.ts` as `
 | Navbar (desktop) | Outlined pill — top right, always visible |
 | FloatingCTA | Middle pill (calendar icon on mobile, "Rezervă" text on sm+) |
 | Schedule section | "Rezervă Locul" button below promo banner |
-| Pricing section | "Rezervă" button in the 10% opening offer block |
 
 ### Navigation
 Navbar has two strips:
@@ -187,9 +186,19 @@ Fixed 3-pill bar centered at bottom. Pills: Phone, **Rezervă (GMA)**, WhatsApp.
 - Mobile: icon-only pills; sm+: icon + text label
 
 ### SEO & Deployment
-- `react-helmet-async` for per-page `<link rel="canonical">` tags
-- `public/sitemap.xml` and `public/robots.txt`
-- `vercel.json`: SPA rewrite (`/(.*) → /index.html`), `cleanUrls: true`, security headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy)
+- **`react-helmet-async`**: per-page `<title>`, `<meta description>`, and `<link rel="canonical">` set in each page component
+  - `/gallery` and `/contact` have unique titles + descriptions
+  - `/privacy` and `/cookie-policy` have `<meta name="robots" content="noindex, nofollow">` — intentionally excluded from search index
+- **`index.html`**: global Open Graph, Twitter Card meta, and JSON-LD `SportsActivityLocation` structured data (name, address, geo, phone, email, hours, Instagram sameAs)
+- **`public/sitemap.xml`**: contains only indexable pages — `/` (priority 1.0), `/gallery` (0.7), `/contact` (0.6). Legal pages and removed routes are excluded.
+- **`public/robots.txt`**: allows all crawlers, points to sitemap
+- **`vercel.json`**:
+  - `cleanUrls: true` — removes `.html` extensions
+  - Server-side 301 redirects: `/about → /`, `/classes → /` (important for SEO — not client-side)
+  - SPA catch-all rewrite: `/(.*) → /index.html`
+  - Security headers: CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- **Deployment**: Vercel auto-deploys on push to `main` via GitHub integration (Vercel CLI not installed locally)
+- **Rollback tag**: `pre-gma-integration` at commit `edfb484` — use `git checkout pre-gma-integration` to inspect pre-GMA state
 
 ### Studio info (hardcoded in components)
 - **Phone**: +40 786 704 688

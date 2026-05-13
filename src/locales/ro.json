@@ -12,9 +12,7 @@
         "hero": {
             "title": "Mișcare. Echilibru | Control.",
             "subtitle": "Descoperă Pilates Reformer – un antrenament care îți redefinește postura și îți echilibrează corpul.",
-            "cta": "Explorează Clasele",
-            "offer_badge_title": "Ofertă de deschidere",
-            "offer_badge_sub": "10% reducere în prima lună"
+            "cta": "Explorează Clasele"
         },
         "philosophy": {
             "title": "Filozofie",
@@ -215,32 +213,27 @@
             "title": "Ședințe Individuale",
             "subtitle": "Studio Privat",
             "items": [
-                { "name": "1 ședință", "detail": "", "original": "190 RON", "price": "171 RON" },
-                { "name": "6 ședințe", "detail": "", "original": "1110 RON", "price": "999 RON" },
-                { "name": "8 ședințe", "detail": "", "original": "1440 RON", "price": "1296 RON" },
-                { "name": "12 ședințe", "detail": "", "original": "2100 RON", "price": "1890 RON" },
-                { "name": "24 ședințe", "detail": "", "original": "4080 RON", "price": "3672 RON" },
-                { "name": "Lună Nelimitată", "detail": "", "original": "3000 RON", "price": "2700 RON" }
+                { "name": "1 ședință", "detail": "", "original": "", "price": "190 RON" },
+                { "name": "6 седницe", "detail": "", "original": "", "price": "1110 RON" },
+                { "name": "8 седницe", "detail": "", "original": "", "price": "1440 RON" },
+                { "name": "12 седницe", "detail": "", "original": "", "price": "2100 RON" },
+                { "name": "24 седницe", "detail": "", "original": "", "price": "4080 RON" },
+                { "name": "Lună Nelimitată", "detail": "", "original": "", "price": "3000 RON" }
             ]
         },
         "semi_private": {
             "title": "Ședințe Semi-Private",
             "subtitle": "Max. 3 Persoane",
             "items": [
-                { "name": "1 ședință", "detail": "per persoană", "original": "170 RON", "price": "153 RON" },
-                { "name": "6 ședințe", "detail": "per persoană", "original": "990 RON", "price": "891 RON" },
-                { "name": "8 ședințe", "detail": "per persoană", "original": "1280 RON", "price": "1152 RON" },
-                { "name": "12 ședințe", "detail": "per persoană", "original": "1860 RON", "price": "1674 RON" },
-                { "name": "24 ședințe", "detail": "per persoană", "original": "3600 RON", "price": "3240 RON" },
-                { "name": "Lună Nelimitată", "detail": "per persoană", "original": "2750 RON", "price": "2475 RON" }
+                { "name": "1 седница", "detail": "per persoană", "original": "", "price": "170 RON" },
+                { "name": "6 седницe", "detail": "per persoană", "original": "", "price": "990 RON" },
+                { "name": "8 седницe", "detail": "per persoană", "original": "", "price": "1280 RON" },
+                { "name": "12 седницe", "detail": "per persoană", "original": "", "price": "1860 RON" },
+                { "name": "24 седницe", "detail": "per persoană", "original": "", "price": "3600 RON" },
+                { "name": "Lună Nelimitată", "detail": "per persoană", "original": "", "price": "2750 RON" }
             ]
         },
-        "offer": {
-            "badge": "Ofertă Specială de Deschidere",
-            "title": "10% Reducere în Prima Lună",
-            "desc": "Prima ședință este gratuită. Alătură-te în luna deschiderii și bucură-te de 10% reducere la toate pachetele.",
-            "cta": "Revendică Oferta"
-        },
+
         "method": {
             "title": "Metoda Aluna",
             "desc": "Abordarea noastră îmbină tehnicile clasice de reformer cu mișcarea funcțională contemporană, concentrându-se pe aliniere, respirație și efort conștient într-un sanctuar curat.",

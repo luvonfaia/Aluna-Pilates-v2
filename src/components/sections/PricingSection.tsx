@@ -47,7 +47,6 @@ export default function PricingSection() {
     const headerRef      = useRef<HTMLDivElement>(null);
     const individualRef  = useRef<HTMLDivElement>(null);
     const semiRef        = useRef<HTMLDivElement>(null);
-    const offerRef       = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const isDesktop = window.innerWidth >= 1024; // lg breakpoint
@@ -124,19 +123,7 @@ export default function PricingSection() {
                 );
             }
 
-            // Offer block — vertical rise
-            gsap.fromTo(offerRef.current,
-                { opacity: 0, y: 50 },
-                {
-                    opacity: 1, y: 0, ease: 'none',
-                    scrollTrigger: {
-                        trigger: offerRef.current,
-                        start: 'top 92%',
-                        end: 'top 55%',
-                        scrub: 1.5,
-                    },
-                }
-            );
+
         });
 
         return () => ctx.revert();
@@ -174,40 +161,7 @@ export default function PricingSection() {
                     </div>
                 </div>
 
-                {/* Special Opening Offer block */}
-                <div
-                    ref={offerRef}
-                    className="mt-8 bg-white border border-aluna-gold/20 shadow-lg p-10 lg:p-12 flex flex-col sm:flex-row items-center gap-10"
-                >
-                    <div className="flex-1 text-center sm:text-left">
-                        <span className="inline-block label-eyebrow bg-aluna-gold/10 px-4 py-1.5 mb-5">
-                            {t('pricing.offer.badge')}
-                        </span>
-                        <h3 className="text-2xl md:text-3xl font-serif text-aluna-charcoal mb-4">
-                            {t('pricing.offer.title')}
-                        </h3>
-                        <p className="text-aluna-stone font-light leading-relaxed text-sm md:text-base max-w-lg">
-                            {t('pricing.offer.desc')}
-                        </p>
-                    </div>
-                    <div className="flex flex-col items-center gap-6 shrink-0">
-                        <div className="relative w-24 h-24 flex items-center justify-center">
-                            <div className="absolute inset-0 border border-aluna-gold border-dashed rounded-full animate-[spin_20s_linear_infinite]" />
-                            <div className="text-center">
-                                <p className="font-serif text-3xl text-aluna-charcoal leading-none">10%</p>
-                                <p className="text-[9px] uppercase tracking-widest text-aluna-stone mt-0.5">OFF</p>
-                            </div>
-                        </div>
-                        <a
-                            href={GMA_BOOKING_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-primary whitespace-nowrap"
-                        >
-                            {t('nav.book')}
-                        </a>
-                    </div>
-                </div>
+
 
             </div>
         </section>

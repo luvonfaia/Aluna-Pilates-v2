@@ -12,9 +12,7 @@
         "hero": {
             "title": "Movement. Balance | Control.",
             "subtitle": "Discover Pilates Reformer – a workout that redefines your posture and balances your body.",
-            "cta": "Explore Classes",
-            "offer_badge_title": "Opening offer",
-            "offer_badge_sub": "10% off your first month"
+            "cta": "Explore Classes"
         },
         "philosophy": {
             "title": "Philosophy",
@@ -215,32 +213,27 @@
             "title": "Individual Sessions",
             "subtitle": "Private Studio",
             "items": [
-                { "name": "1 session", "detail": "", "original": "190 RON", "price": "171 RON" },
-                { "name": "6 sessions", "detail": "", "original": "1110 RON", "price": "999 RON" },
-                { "name": "8 sessions", "detail": "", "original": "1440 RON", "price": "1296 RON" },
-                { "name": "12 sessions", "detail": "", "original": "2100 RON", "price": "1890 RON" },
-                { "name": "24 sessions", "detail": "", "original": "4080 RON", "price": "3672 RON" },
-                { "name": "Unlimited Month", "detail": "", "original": "3000 RON", "price": "2700 RON" }
+                { "name": "1 session", "detail": "", "original": "", "price": "190 RON" },
+                { "name": "6 sessions", "detail": "", "original": "", "price": "1110 RON" },
+                { "name": "8 sessions", "detail": "", "original": "", "price": "1440 RON" },
+                { "name": "12 sessions", "detail": "", "original": "", "price": "2100 RON" },
+                { "name": "24 sessions", "detail": "", "original": "", "price": "4080 RON" },
+                { "name": "Unlimited Month", "detail": "", "original": "", "price": "3000 RON" }
             ]
         },
         "semi_private": {
             "title": "Semi-Private Sessions",
             "subtitle": "Max 3 People",
             "items": [
-                { "name": "1 session", "detail": "per person", "original": "170 RON", "price": "153 RON" },
-                { "name": "6 sessions", "detail": "per person", "original": "990 RON", "price": "891 RON" },
-                { "name": "8 sessions", "detail": "per person", "original": "1280 RON", "price": "1152 RON" },
-                { "name": "12 sessions", "detail": "per person", "original": "1860 RON", "price": "1674 RON" },
-                { "name": "24 sessions", "detail": "per person", "original": "3600 RON", "price": "3240 RON" },
-                { "name": "Unlimited Month", "detail": "per person", "original": "2750 RON", "price": "2475 RON" }
+                { "name": "1 session", "detail": "per person", "original": "", "price": "170 RON" },
+                { "name": "6 sessions", "detail": "per person", "original": "", "price": "990 RON" },
+                { "name": "8 sessions", "detail": "per person", "original": "", "price": "1280 RON" },
+                { "name": "12 sessions", "detail": "per person", "original": "", "price": "1860 RON" },
+                { "name": "24 sessions", "detail": "per person", "original": "", "price": "3600 RON" },
+                { "name": "Unlimited Month", "detail": "per person", "original": "", "price": "2750 RON" }
             ]
         },
-        "offer": {
-            "badge": "Special Opening Offer",
-            "title": "10% Discount in Your First Month",
-            "desc": "First session is free. Join during our opening month and enjoy 10% off all packages.",
-            "cta": "Claim Offer"
-        },
+
         "method": {
             "title": "The Aluna Method",
             "desc": "Our approach blends classical reformer techniques with contemporary functional movement, focusing on alignment, breath, and mindful exertion within a curated sanctuary.",
