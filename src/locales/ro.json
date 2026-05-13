@@ -214,10 +214,10 @@
             "subtitle": "Studio Privat",
             "items": [
                 { "name": "1 ședință", "detail": "", "original": "", "price": "190 RON" },
-                { "name": "6 седницe", "detail": "", "original": "", "price": "1110 RON" },
-                { "name": "8 седницe", "detail": "", "original": "", "price": "1440 RON" },
-                { "name": "12 седницe", "detail": "", "original": "", "price": "2100 RON" },
-                { "name": "24 седницe", "detail": "", "original": "", "price": "4080 RON" },
+                { "name": "6 ședințe", "detail": "", "original": "", "price": "1110 RON" },
+                { "name": "8 ședințe", "detail": "", "original": "", "price": "1440 RON" },
+                { "name": "12 ședințe", "detail": "", "original": "", "price": "2100 RON" },
+                { "name": "24 ședințe", "detail": "", "original": "", "price": "4080 RON" },
                 { "name": "Lună Nelimitată", "detail": "", "original": "", "price": "3000 RON" }
             ]
         },
@@ -225,11 +225,11 @@
             "title": "Ședințe Semi-Private",
             "subtitle": "Max. 3 Persoane",
             "items": [
-                { "name": "1 седница", "detail": "per persoană", "original": "", "price": "170 RON" },
-                { "name": "6 седницe", "detail": "per persoană", "original": "", "price": "990 RON" },
-                { "name": "8 седницe", "detail": "per persoană", "original": "", "price": "1280 RON" },
-                { "name": "12 седницe", "detail": "per persoană", "original": "", "price": "1860 RON" },
-                { "name": "24 седницe", "detail": "per persoană", "original": "", "price": "3600 RON" },
+                { "name": "1 ședință", "detail": "per persoană", "original": "", "price": "170 RON" },
+                { "name": "6 ședințe", "detail": "per persoană", "original": "", "price": "990 RON" },
+                { "name": "8 ședințe", "detail": "per persoană", "original": "", "price": "1280 RON" },
+                { "name": "12 ședințe", "detail": "per persoană", "original": "", "price": "1860 RON" },
+                { "name": "24 ședințe", "detail": "per persoană", "original": "", "price": "3600 RON" },
                 { "name": "Lună Nelimitată", "detail": "per persoană", "original": "", "price": "2750 RON" }
             ]
         },
