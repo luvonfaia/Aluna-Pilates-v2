@@ -2,7 +2,6 @@ import { useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GMA_BOOKING_URL } from '../../config/formConfig';
 
 gsap.registerPlugin(ScrollTrigger);
 
