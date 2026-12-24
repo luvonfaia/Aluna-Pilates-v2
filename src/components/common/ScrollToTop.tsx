@@ -15,7 +15,10 @@ export default function ScrollToTop() {
             window.scrollTo(0, 0);
         }
         updateScrollStore(0, 0);
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        requestAnimationFrame(() => {
+            getLenis()?.resize();
+            ScrollTrigger.refresh();
+        });
     }, [pathname]);
 
     return null;

@@ -1,27 +1,43 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { scrollTo } from '../lib/lenis';
+import { getLenis } from '../lib/lenis';
+import { scrollStore } from '../lib/scrollStore';
 
-const SECTION_IDS = ['home', 'about', 'schedule', 'pricing', 'reviews'] as const;
+const SECTION_IDS = ['home', 'about', 'schedule', 'pricing', 'faq', 'reviews'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 export function scrollToSection(id: string) {
+    // Ensure scroll isn't still locked from a just-closed mobile menu or modal
+    document.body.style.overflow = '';
+    scrollStore.paused = false;
+
+    const lenis = getLenis();
+    if (lenis) {
+        lenis.resize();
+        lenis.start();
+    }
+
     if (id === 'home') {
-        if (scrollTo) {
-            scrollTo(0);
+        if (lenis) {
+            lenis.scrollTo(0, { force: true });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
     }
+
     const el = document.getElementById(id);
-    if (el) {
-        const offset = window.innerWidth < 768 ? -104 : -132;
-        scrollTo(el, { offset });
-        // Native fallback when Lenis is bypassed (prefers-reduced-motion)
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const top = el.getBoundingClientRect().top + window.scrollY + offset;
-            window.scrollTo({ top, behavior: 'auto' });
-        }
+    if (!el) return;
+
+    const offset = window.innerWidth < 768 ? -104 : -132;
+    if (lenis) {
+        lenis.scrollTo(el, { offset, force: true });
+    } else {
+        const top = el.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({
+            top,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
     }
 }
 

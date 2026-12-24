@@ -95,9 +95,12 @@ export default function Navbar({ onMenuToggle }: { onMenuToggle?: (open: boolean
         toggleMenu(false);
         if (!isHome) {
             navigate('/');
-            setTimeout(() => scrollToSection(sectionId), 140);
+            setTimeout(() => scrollToSection(sectionId), 180);
         } else {
-            scrollToSection(sectionId);
+            // Defer one frame so React finishes releasing mobile drawer scroll-lock before scrolling
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => scrollToSection(sectionId));
+            });
         }
     };
 
@@ -138,6 +141,8 @@ export default function Navbar({ onMenuToggle }: { onMenuToggle?: (open: boolean
             {/* ── Main nav bar ── */}
             <div
                 className={`relative z-[160] transition-[background-color,border-color,padding,box-shadow] duration-300 ${
+                    isOpen ? 'pointer-events-none' : ''
+                } ${
                     isLightSurface && !isOpen
                         ? 'bg-aluna-alabaster/88 backdrop-blur-xl shadow-[0_6px_24px_-12px_rgba(30,30,30,0.12)] border-b border-aluna-charcoal/[0.07] py-2'
                         : 'bg-transparent py-2.5'
@@ -223,7 +228,7 @@ export default function Navbar({ onMenuToggle }: { onMenuToggle?: (open: boolean
                             }
                             aria-expanded={isOpen}
                             aria-controls="mobile-menu-drawer"
-                            className={`md:hidden z-[160] relative w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-[background-color,border-color,transform] duration-200 cursor-pointer ${
+                            className={`md:hidden z-[160] relative w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-[background-color,border-color,transform] duration-200 cursor-pointer pointer-events-auto ${
                                 isOpen
                                     ? 'bg-white/15 backdrop-blur-md border border-white/25'
                                     : isLightSurface
@@ -284,7 +289,7 @@ export default function Navbar({ onMenuToggle }: { onMenuToggle?: (open: boolean
                         <div className="relative flex flex-col h-full px-6 sm:px-10 pointer-events-none">
                             {/* Nav pills — right-aligned */}
                             <nav
-                                className="flex flex-col items-end gap-3 mt-28 pointer-events-auto"
+                                className="flex flex-col items-end gap-3 mt-32 pointer-events-auto"
                                 aria-label={isRo ? 'Navigare mobilă' : 'Mobile navigation'}
                             >
                                 {navLinks.map((item, i) => (
