@@ -1,83 +1,148 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
+  /* Palette — single warm neutral ramp + champagne gold accent */
   --color-aluna-alabaster: #F9F8F6;
   --color-aluna-cream: #F2EFE9;
   --color-aluna-gold: #C9B68A;
   --color-aluna-gold-light: #E0D3B4;
+  --color-aluna-gold-ink: #7A6338;
   --color-aluna-charcoal: #1E1E1E;
   --color-aluna-stone: #6B665E;
   --color-aluna-earth: #8C7E6A;
 
   /* Typography */
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
-  --font-accent: "Montserrat", sans-serif;
-
-  /* Animations */
-  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
+:root {
+  /* Emil Kowalski / Apple motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Primary button — dark on light backgrounds */
   .btn-primary {
-    @apply px-8 py-3 bg-aluna-charcoal text-white rounded-full hover:bg-aluna-gold hover:text-white transition-all duration-300 uppercase tracking-widest text-xs shadow-sm hover:shadow-md inline-block cursor-pointer;
+    @apply px-7 py-3.5 bg-aluna-charcoal text-aluna-alabaster rounded-full text-xs uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 110ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-aluna-gold-ink);
+    outline-offset: 3px;
   }
 
-  /* Primary button — white on dark/video backgrounds */
+  /* Primary button — alabaster on dark/video backgrounds */
   .btn-primary-light {
-    @apply px-8 py-3 bg-white text-aluna-charcoal rounded-full hover:bg-aluna-gold hover:text-white transition-all duration-300 uppercase tracking-widest text-xs shadow-sm hover:shadow-md inline-block cursor-pointer;
+    @apply px-7 py-3.5 bg-aluna-alabaster text-aluna-charcoal rounded-full text-xs uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 110ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+  .btn-primary-light:active {
+    transform: scale(0.97);
+  }
+  .btn-primary-light:focus-visible {
+    outline: 2px solid var(--color-aluna-gold);
+    outline-offset: 3px;
   }
 
-  /* Ghost button — transparent with white border on dark/video backgrounds */
+  /* Ghost button — translucent border on dark/video backgrounds */
   .btn-ghost {
-    @apply px-8 py-3 border border-white/50 text-white hover:bg-white/10 hover:border-white/80 transition-all duration-300 uppercase tracking-widest text-xs rounded-full inline-block cursor-pointer;
+    @apply px-7 py-3.5 border border-white/45 text-white rounded-full text-xs uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2 cursor-pointer;
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+  .btn-ghost:focus-visible {
+    outline: 2px solid var(--color-aluna-gold);
+    outline-offset: 3px;
   }
 
-  /* Secondary outlined button */
+  /* Secondary outlined button — dark outline on light backgrounds */
   .btn-secondary {
-    @apply px-8 py-3 border border-aluna-charcoal text-aluna-charcoal hover:bg-aluna-charcoal hover:text-white transition-all duration-300 uppercase tracking-widest text-xs rounded-full inline-block cursor-pointer;
+    @apply px-7 py-3.5 border border-aluna-charcoal/80 text-aluna-charcoal rounded-full text-xs uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2 cursor-pointer;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  .btn-secondary:active {
+    transform: scale(0.97);
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--color-aluna-gold-ink);
+    outline-offset: 3px;
   }
 
-  /* Section label — small uppercase eyebrow text */
+  /* Accessible section label on light surfaces (>= 4.5:1 contrast) */
   .label-eyebrow {
-    @apply text-aluna-gold uppercase tracking-[0.35em] text-[10px] font-medium;
+    @apply text-aluna-gold-ink uppercase tracking-[0.26em] text-[11px] font-medium;
+  }
+
+  /* Accessible section label on dark surfaces (8.37:1 contrast) */
+  .label-eyebrow-dark {
+    @apply text-aluna-gold uppercase tracking-[0.26em] text-[11px] font-medium;
+  }
+
+  /* Translucent 3D-ready architectural paper card (lets WebGL stage breathe subtly) */
+  .aluna-card {
+    @apply rounded-2xl bg-white/85 border border-aluna-charcoal/[0.08];
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    box-shadow: 0 12px 32px -12px rgba(30, 30, 30, 0.08), 0 1px 3px rgba(30, 30, 30, 0.04);
+    transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 200ms var(--ease-out);
+  }
+
+  /* Secondary warm card variant for tonal balance */
+  .aluna-card-warm {
+    @apply rounded-2xl bg-aluna-alabaster/88 border border-aluna-charcoal/[0.08];
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    box-shadow: 0 12px 32px -12px rgba(30, 30, 30, 0.07), 0 1px 3px rgba(30, 30, 30, 0.04);
+    transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 200ms var(--ease-out);
+  }
+
+  /* Perspective container for subtle 3D scroll reveals */
+  .perspective-stage {
+    perspective: 1200px;
   }
 }
 
-@keyframes goldShimmer {
-  0%   { transform: translateX(-100%) skewX(-15deg); }
-  100% { transform: translateX(300%) skewX(-15deg); }
-}
-
-@keyframes badgeFloat {
-  0%   { transform: translateY(0px)  skewX(0deg); }
-  20%  { transform: translateY(-1px) skewX(1.4deg); }
-  50%  { transform: translateY(-3px) skewX(0deg); }
-  75%  { transform: translateY(-1px) skewX(-1.4deg); }
-  100% { transform: translateY(0px)  skewX(0deg); }
-}
-
-@keyframes badgeBreathe {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.82; }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* Hover states strictly gated for fine-pointer devices (no sticky mobile hovers) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--color-aluna-gold-ink);
+    color: var(--color-aluna-alabaster);
+    box-shadow: 0 8px 20px -6px rgba(30, 30, 30, 0.2);
   }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .btn-primary-light:hover {
+    background-color: var(--color-aluna-gold);
+    color: var(--color-aluna-charcoal);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25);
+  }
+  .btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-aluna-charcoal);
+    border-color: var(--color-aluna-charcoal);
+    color: var(--color-aluna-alabaster);
+  }
+  .aluna-card-lift:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 182, 138, 0.45);
+    box-shadow: 0 18px 40px -14px rgba(30, 30, 30, 0.12), 0 2px 6px rgba(30, 30, 30, 0.05);
   }
 }
 
@@ -88,6 +153,7 @@ html {
 
 body {
   @apply font-sans;
+  caret-color: var(--color-aluna-gold-ink);
 }
 
 ::selection {
@@ -101,6 +167,15 @@ h4,
 h5,
 h6 {
   @apply font-serif;
+  font-optical-sizing: auto;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-aluna-gold-ink);
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar for Webkit */
@@ -113,9 +188,36 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-aluna-gold/40 rounded-full;
+  @apply bg-aluna-gold/45 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-aluna-gold/70;
+  @apply bg-aluna-gold-ink/75;
+}
+
+/* Apple Accessibility Signals */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .aluna-card,
+  .aluna-card-warm {
+    background-color: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .aluna-card,
+  .aluna-card-warm {
+    background-color: #FFFFFF !important;
+    border-color: rgba(30, 30, 30, 0.35) !important;
+  }
 }

@@ -6,15 +6,16 @@ import PageTransition from '../components/common/PageTransition';
 
 export default function PrivacyPolicy() {
     const { i18n } = useTranslation();
-    const isRo = i18n.language === 'ro';
+    const isRo = (i18n.resolvedLanguage || i18n.language || 'ro').startsWith('ro');
 
     return (
         <PageTransition>
             <Helmet>
+                <title>{isRo ? 'Politica de Confidențialitate' : 'Privacy Policy'} | ALUNA Reformer Studio</title>
                 <link rel="canonical" href="https://alunareformerstudio.ro/privacy" />
                 <meta name="robots" content="noindex, nofollow" />
             </Helmet>
-            <div className="min-h-screen bg-aluna-alabaster pt-32 pb-24">
+            <div className="min-h-screen bg-aluna-alabaster pt-36 md:pt-44 pb-24">
                 <div className="max-w-3xl mx-auto px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 24 }}
@@ -35,8 +36,8 @@ export default function PrivacyPolicy() {
                             <h1 className="font-serif italic text-4xl md:text-5xl text-aluna-charcoal text-center mb-3">
                                 {isRo ? 'Politica de Confidențialitate' : 'Privacy Policy'}
                             </h1>
-                            <p className="text-center text-aluna-stone/60 text-xs uppercase tracking-widest">
-                                {isRo ? 'Ultima actualizare: Aprilie 2025' : 'Last updated: April 2025'}
+                            <p className="text-center text-aluna-stone text-xs uppercase tracking-widest">
+                                {isRo ? 'Ultima actualizare: Decembrie 2026' : 'Last updated: December 2026'}
                             </p>
                             <div className="w-px h-12 bg-gradient-to-b from-aluna-gold/50 to-transparent mx-auto mt-8" />
                         </div>
@@ -46,7 +47,7 @@ export default function PrivacyPolicy() {
                         <div className="w-px h-12 bg-gradient-to-b from-aluna-gold/30 to-transparent mx-auto mt-16" />
                         <div className="flex justify-center mt-10">
                             <Link to="/" className="btn-primary">
-                                Înapoi la pagina principală
+                                {isRo ? 'Înapoi la pagina principală' : 'Back to home page'}
                             </Link>
                         </div>
                     </motion.div>
@@ -138,7 +139,7 @@ function RomanianContent() {
                 <h2 className="font-serif italic text-2xl text-aluna-charcoal mb-3">8. Cookie-uri</h2>
                 <p className="text-sm">
                     Pentru informații privind cookie-urile utilizate pe acest site, consultă{' '}
-                    <a href="/cookie-policy" className="text-aluna-gold hover:text-aluna-earth transition-colors">Politica de Cookie-uri</a>.
+                    <Link to="/cookie-policy" className="text-aluna-gold-ink hover:text-aluna-charcoal transition-colors font-medium">Politica de Cookie-uri</Link>.
                 </p>
             </section>
 
@@ -234,7 +235,7 @@ function EnglishContent() {
                 <h2 className="font-serif italic text-2xl text-aluna-charcoal mb-3">8. Cookies</h2>
                 <p className="text-sm">
                     For information about cookies used on this site, see our{' '}
-                    <a href="/cookie-policy" className="text-aluna-gold hover:text-aluna-earth transition-colors">Cookie Policy</a>.
+                    <Link to="/cookie-policy" className="text-aluna-gold-ink hover:text-aluna-charcoal transition-colors font-medium">Cookie Policy</Link>.
                 </p>
             </section>
 

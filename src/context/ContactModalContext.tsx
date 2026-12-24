@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
 export type SubmissionState = 'idle' | 'loading' | 'success' | 'error';
+export type SessionClassType = '' | 'individual' | 'semi_private';
 
 interface ContactModalContextType {
     isOpen: boolean;
     submissionState: SubmissionState;
     errorMessage: string | null;
-    openModal: () => void;
+    preselectedClass: SessionClassType;
+    openModal: (defaultClass?: SessionClassType) => void;
     closeModal: () => void;
     setSubmissionState: (state: SubmissionState) => void;
     setErrorMessage: (message: string | null) => void;
@@ -19,19 +21,26 @@ export const ContactModalProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const [isOpen, setIsOpen] = useState(false);
     const [submissionState, setSubmissionState] = useState<SubmissionState>('idle');
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [preselectedClass, setPreselectedClass] = useState<SessionClassType>('');
 
-    const openModal = useCallback(() => setIsOpen(true), []);
+    const openModal = useCallback((defaultClass: SessionClassType = '') => {
+        setPreselectedClass(defaultClass);
+        setIsOpen(true);
+    }, []);
+
     const closeModal = useCallback(() => setIsOpen(false), []);
 
     const resetForm = useCallback(() => {
         setSubmissionState('idle');
         setErrorMessage(null);
+        setPreselectedClass('');
     }, []);
 
     const value: ContactModalContextType = {
         isOpen,
         submissionState,
         errorMessage,
+        preselectedClass,
         openModal,
         closeModal,
         setSubmissionState,
@@ -46,6 +55,7 @@ export const ContactModalProvider: React.FC<{ children: React.ReactNode }> = ({ 
     );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useContactModal = (): ContactModalContextType => {
     const context = useContext(ContactModalContext);
     if (!context) {

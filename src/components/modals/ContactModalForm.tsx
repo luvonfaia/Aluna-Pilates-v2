@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useContactModal } from '../../context/ContactModalContext';
+import { formConfig } from '../../config/formConfig';
 import ClassSelectionDropdown from './ClassSelectionDropdown';
 import PrivacyCheckbox from './PrivacyCheckbox';
 import { trackFormSubmit, trackFormSuccess, trackFormError } from '../../utils/analytics';
@@ -16,12 +18,13 @@ interface ContactFormData {
 
 export default function ContactModalForm() {
     const { t } = useTranslation();
-    const { setSubmissionState, setErrorMessage } = useContactModal();
+    const { setSubmissionState, setErrorMessage, preselectedClass } = useContactModal();
 
     const {
         register,
         handleSubmit,
         watch,
+        setValue,
         control,
         formState: { errors, isSubmitting },
     } = useForm<ContactFormData>({
@@ -29,21 +32,24 @@ export default function ContactModalForm() {
             name: '',
             email: '',
             phone: '',
-            class: '',
+            class: preselectedClass || '',
             privacy_agreed: false,
         },
         mode: 'onChange',
     });
 
+    useEffect(() => {
+        if (preselectedClass) {
+            setValue('class', preselectedClass, { shouldValidate: true });
+        }
+    }, [preselectedClass, setValue]);
+
     const agreePrivacy = watch('privacy_agreed');
 
     const onSubmit = async (data: ContactFormData) => {
         setSubmissionState('loading');
-
-        // Track form submission
         trackFormSubmit(data.class);
 
-        // Map class ID to class title for email
         const classNames: Record<string, string> = {
             individual: t('pricing.individual.title'),
             semi_private: t('pricing.semi_private.title'),
@@ -55,118 +61,153 @@ export default function ContactModalForm() {
             email: data.email,
             phone: data.phone || 'N/A',
             class: className,
-            _subject: 'New Class Inquiry - ALUNA',
+            _subject: formConfig.formspree.subject,
             _reply_to: data.email,
         };
 
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), formConfig.submission.timeoutMs);
+
         try {
             const formspreeId = import.meta.env.VITE_FORMSPREE_ID;
-
             if (!formspreeId) {
                 throw new Error('Formspree ID not configured');
             }
 
-            const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
+            const response = await fetch(`${formConfig.formspree.baseUrl}/${formspreeId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                 },
                 body: JSON.stringify(formData),
+                signal: controller.signal,
             });
 
             if (response.ok) {
                 trackFormSuccess(className);
                 setSubmissionState('success');
             } else {
-                const errorData = await response.json();
-                const errorMsg = errorData.error || t('contact_modal.states.error');
+                let errorMsg = t('contact_modal.states.error_message');
+                try {
+                    const errorData = await response.json();
+                    if (errorData?.error) errorMsg = errorData.error;
+                } catch {
+                    // Non-JSON server error fallback
+                }
                 trackFormError(errorMsg);
                 setErrorMessage(errorMsg);
                 setSubmissionState('error');
             }
         } catch (error) {
-            const message = error instanceof Error ? error.message : 'Network error';
+            const message =
+                error instanceof Error ? error.message : t('contact_modal.states.error_message');
             trackFormError(message);
             setErrorMessage(message);
             setSubmissionState('error');
+        } finally {
+            clearTimeout(timeout);
         }
     };
 
+    const inputClass =
+        'w-full px-4 py-3 bg-white border border-aluna-charcoal/12 rounded-xl text-aluna-charcoal placeholder:text-aluna-stone/70 focus:outline-none focus:border-aluna-gold-ink focus:ring-1 focus:ring-aluna-gold-ink transition-[border-color,box-shadow] duration-200';
+
     return (
         <motion.form
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24 }}
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-5"
+            className="space-y-4"
         >
             {/* Name Field */}
             <div>
-                <label className="block text-[10px] uppercase tracking-[0.35em] text-aluna-stone font-semibold mb-2">
+                <label
+                    htmlFor="modal-name"
+                    className="block text-[11px] uppercase tracking-[0.2em] text-aluna-stone font-medium mb-2"
+                >
                     {t('contact_modal.form.name_label')}
                 </label>
                 <input
+                    id="modal-name"
                     type="text"
+                    aria-invalid={!!errors.name}
                     placeholder={t('contact_modal.form.name_placeholder')}
                     {...register('name', {
                         required: t('contact_modal.validation.required'),
                         minLength: {
-                            value: 2,
+                            value: formConfig.validation.nameMinLength,
                             message: t('contact_modal.validation.name_min'),
                         },
                     })}
-                    className="w-full px-4 py-3 bg-white border border-aluna-stone/20 rounded text-aluna-charcoal placeholder-aluna-stone/50 focus:outline-none focus:border-aluna-gold focus:ring-1 focus:ring-aluna-gold transition-all"
+                    className={inputClass}
                     disabled={isSubmitting}
                 />
                 {errors.name && (
-                    <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
+                    <p role="alert" className="text-xs text-red-700 mt-1">
+                        {errors.name.message}
+                    </p>
                 )}
             </div>
 
             {/* Email Field */}
             <div>
-                <label className="block text-[10px] uppercase tracking-[0.35em] text-aluna-stone font-semibold mb-2">
+                <label
+                    htmlFor="modal-email"
+                    className="block text-[11px] uppercase tracking-[0.2em] text-aluna-stone font-medium mb-2"
+                >
                     {t('contact_modal.form.email_label')}
                 </label>
                 <input
+                    id="modal-email"
                     type="email"
+                    aria-invalid={!!errors.email}
                     placeholder={t('contact_modal.form.email_placeholder')}
                     {...register('email', {
                         required: t('contact_modal.validation.required'),
                         pattern: {
-                            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                            value: formConfig.validation.emailPattern,
                             message: t('contact_modal.validation.email_invalid'),
                         },
                     })}
-                    className="w-full px-4 py-3 bg-white border border-aluna-stone/20 rounded text-aluna-charcoal placeholder-aluna-stone/50 focus:outline-none focus:border-aluna-gold focus:ring-1 focus:ring-aluna-gold transition-all"
+                    className={inputClass}
                     disabled={isSubmitting}
                 />
                 {errors.email && (
-                    <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>
+                    <p role="alert" className="text-xs text-red-700 mt-1">
+                        {errors.email.message}
+                    </p>
                 )}
             </div>
 
             {/* Phone Field */}
             <div>
-                <label className="block text-[10px] uppercase tracking-[0.35em] text-aluna-stone font-semibold mb-2">
+                <label
+                    htmlFor="modal-phone"
+                    className="block text-[11px] uppercase tracking-[0.2em] text-aluna-stone font-medium mb-2"
+                >
                     {t('contact_modal.form.phone_label')}
                 </label>
                 <input
+                    id="modal-phone"
                     type="tel"
+                    aria-invalid={!!errors.phone}
                     placeholder={t('contact_modal.form.phone_placeholder')}
                     {...register('phone', {
                         pattern: {
-                            value: /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/,
+                            value: formConfig.validation.phonePattern,
                             message: t('contact_modal.validation.phone_invalid'),
                         },
                     })}
-                    className="w-full px-4 py-3 bg-white border border-aluna-stone/20 rounded text-aluna-charcoal placeholder-aluna-stone/50 focus:outline-none focus:border-aluna-gold focus:ring-1 focus:ring-aluna-gold transition-all"
+                    className={inputClass}
                     disabled={isSubmitting}
                 />
                 {errors.phone && (
-                    <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>
+                    <p role="alert" className="text-xs text-red-700 mt-1">
+                        {errors.phone.message}
+                    </p>
                 )}
             </div>
 
@@ -176,17 +217,15 @@ export default function ContactModalForm() {
             {/* Privacy Checkbox */}
             <PrivacyCheckbox control={control} isDisabled={isSubmitting} />
 
-            {/* Submit Button — sticky so it's always visible on mobile */}
-            <div className="sticky bottom-0 -mx-8 sm:-mx-10 px-8 sm:px-10 pt-3 pb-8 bg-aluna-cream">
-                <motion.button
-                    whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                    whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+            {/* Submit Button */}
+            <div className="sticky bottom-0 -mx-6 sm:-mx-8 px-6 sm:px-8 pt-3 pb-7 bg-aluna-cream">
+                <button
                     type="submit"
                     disabled={isSubmitting || !agreePrivacy}
-                    className="w-full py-3 bg-aluna-charcoal text-aluna-alabaster rounded font-semibold hover:bg-aluna-gold hover:text-aluna-charcoal transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-aluna-gold focus:ring-offset-2"
+                    className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {isSubmitting ? t('contact_modal.form.submitting') : t('contact_modal.form.submit')}
-                </motion.button>
+                </button>
             </div>
         </motion.form>
     );

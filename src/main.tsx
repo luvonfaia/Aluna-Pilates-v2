@@ -6,19 +6,32 @@ import './i18n';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger } from './lib/scrollTrigger';
 import { setLenis } from './lib/lenis';
+import { updateScrollStore } from './lib/scrollStore';
 
-// Initialize Lenis + GSAP ScrollTrigger once, before React mounts.
-// Placing this here (not in a useEffect) guarantees getLenis() returns
-// a valid instance when any child component's useEffect runs.
-const lenis = new Lenis({
-  autoRaf: false,
-  lerp: 0.075,       // silkier than default 0.1 — premium feel without noticeable lag
-  syncTouch: true,   // smooth momentum on touch devices
-});
-setLenis(lenis);
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time: number) => lenis.raf(time * 1000));
-gsap.ticker.lagSmoothing(0);
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReducedMotion) {
+  const lenis = new Lenis({
+    autoRaf: false,
+    lerp: 0.08,
+    syncTouch: true,
+  });
+  setLenis(lenis);
+  lenis.on('scroll', (e: { scroll: number; velocity: number }) => {
+    updateScrollStore(e.scroll, e.velocity);
+    ScrollTrigger.update();
+  });
+  gsap.ticker.add((time: number) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+} else {
+  window.addEventListener(
+    'scroll',
+    () => updateScrollStore(window.scrollY, 0),
+    { passive: true }
+  );
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

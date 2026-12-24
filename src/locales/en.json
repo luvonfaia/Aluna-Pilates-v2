@@ -223,7 +223,7 @@
         },
         "semi_private": {
             "title": "Semi-Private Sessions",
-            "subtitle": "Max 3 People",
+            "subtitle": "",
             "items": [
                 { "name": "1 session", "detail": "per person", "original": "", "price": "170 RON" },
                 { "name": "6 sessions", "detail": "per person", "original": "", "price": "990 RON" },
@@ -242,7 +242,34 @@
     },
     "location": {
         "eyebrow": "Find Us",
-        "directions": "Get Directions"
+        "directions": "Google Maps",
+        "waze": "Waze"
+    },
+    "faq": {
+        "eyebrow": "Frequently Asked Questions",
+        "headline": "Everything you need to know before your first session",
+        "items": [
+            {
+                "question": "Do I need prior Reformer Pilates experience?",
+                "answer": "Not at all. Every session is tailored to your current level and goals. If you are new to the Reformer, we guide you step by step with a focus on posture, breathing, and precise execution."
+            },
+            {
+                "question": "What should I wear and bring to a session?",
+                "answer": "We recommend comfortable, form-fitting athletic wear so your instructor can observe posture alignment, along with non-slip grip socks for hygiene and stability on the Reformer."
+            },
+            {
+                "question": "What is the difference between Individual and Semi-Private sessions?",
+                "answer": "Individual sessions are 1-on-1 with your instructor and 100% tailored to your body, goals, or recovery needs. Semi-Private sessions take place in an intimate setting while maintaining direct personal guidance on every movement."
+            },
+            {
+                "question": "How do I book my first session or a package?",
+                "answer": "You can book directly online via the \"Book Now\" button, or reach out on WhatsApp / phone at +40 786 704 688 if you would like advice before choosing a package."
+            },
+            {
+                "question": "How can I reschedule or cancel a session?",
+                "answer": "If your plans change, simply let us know in advance via the booking app, WhatsApp, or phone and we will gladly help reschedule your session for a convenient slot."
+            }
+        ]
     },
     "reviews": {
         "eyebrow": "What Our Clients Say",
@@ -261,7 +288,7 @@
     },
     "cookie_policy": {
         "title": "Cookie Policy",
-        "last_updated": "Last updated: April 2025",
+        "last_updated": "Last updated: December 2026",
         "intro": "This Cookie Policy explains what cookies are, which cookies Aluna Reformer Studio uses on this website, and what your rights are regarding them.",
         "what_title": "What Are Cookies?",
         "what_body": "Cookies are small text files stored on your device (computer, tablet, or phone) when you visit a website. They allow the site to remember certain information about your visit, such as your preferred language.",
@@ -275,16 +302,16 @@
         },
         "cookies": [
             {
-                "name": "i18next",
-                "purpose": "Remembers your preferred language (Romanian or English) so you don't have to re-select it on each visit.",
-                "type": "Essential",
-                "duration": "1 year"
+                "name": "i18nextLng",
+                "purpose": "Remembers your preferred language (Romanian or English) in browser localStorage so you don't have to re-select it on each visit.",
+                "type": "Essential (localStorage)",
+                "duration": "Persistent"
             },
             {
                 "name": "cookie_consent",
-                "purpose": "Records whether you have accepted or declined this cookie notice, so we do not display it on every visit.",
-                "type": "Essential",
-                "duration": "1 year"
+                "purpose": "Records whether you have accepted or declined this cookie notice in browser localStorage, so we do not display it on every visit.",
+                "type": "Essential (localStorage)",
+                "duration": "Persistent"
             }
         ],
         "rights_title": "Your Rights",

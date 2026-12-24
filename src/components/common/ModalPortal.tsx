@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
 interface ModalPortalProps {
@@ -6,18 +6,16 @@ interface ModalPortalProps {
 }
 
 export default function ModalPortal({ children }: ModalPortalProps) {
-    const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
-
-    useEffect(() => {
-        // Get or create modal root element
+    const [portalRoot] = useState<HTMLElement | null>(() => {
+        if (typeof document === 'undefined') return null;
         let root = document.getElementById('modal-root');
         if (!root) {
             root = document.createElement('div');
             root.id = 'modal-root';
             document.body.appendChild(root);
         }
-        setPortalRoot(root);
-    }, []);
+        return root;
+    });
 
     if (!portalRoot) return null;
 

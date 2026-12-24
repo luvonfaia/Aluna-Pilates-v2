@@ -77,7 +77,7 @@
         "instructors": {
             "title": "Instructorii Noștri",
             "role": "Instructor Senior",
-            "bio": "Specializează în reabilitare și condiționare atletică. Aduce peste 10 ani de experiență în mișcare."
+            "bio": "Se specializează în reabilitare și condiționare atletică. Aduce peste 10 ani de experiență în mișcare."
         }
     },
     "classes": {
@@ -105,7 +105,7 @@
         "intensities": {
             "low_medium": "Scăzută-Medie",
             "medium": "Medie",
-            "high": "Ridică"
+            "high": "Ridicată"
         },
         "investment": {
             "title": "Investiție",
@@ -129,7 +129,7 @@
         "subtitle": "O privire în sanctuarul nostru."
     },
     "contact": {
-        "title": "Conectează-te",
+        "title": "Contactează-ne",
         "subtitle": "Suntem aici pentru a răspunde întrebărilor tale.",
         "visit": {
             "title": "Vizitează-ne",
@@ -208,7 +208,7 @@
     "pricing": {
         "eyebrow": "Ofertele Noastre",
         "headline": "Listă de Prețuri",
-        "subtitle": "Îmbunătățește-ți practica în mediul nostru boutique serein. Alege din pachetele noastre curate, concepute pentru progres și recuperare.",
+        "subtitle": "Îmbunătățește-ți practica în mediul nostru boutique senin. Alege din pachetele noastre atent selecționate, concepute pentru progres și recuperare.",
         "individual": {
             "title": "Ședințe Individuale",
             "subtitle": "Studio Privat",
@@ -223,7 +223,7 @@
         },
         "semi_private": {
             "title": "Ședințe Semi-Private",
-            "subtitle": "Max. 3 Persoane",
+            "subtitle": "",
             "items": [
                 { "name": "1 ședință", "detail": "per persoană", "original": "", "price": "170 RON" },
                 { "name": "6 ședințe", "detail": "per persoană", "original": "", "price": "990 RON" },
@@ -236,13 +236,40 @@
 
         "method": {
             "title": "Metoda Aluna",
-            "desc": "Abordarea noastră îmbină tehnicile clasice de reformer cu mișcarea funcțională contemporană, concentrându-se pe aliniere, respirație și efort conștient într-un sanctuar curat.",
+            "desc": "Abordarea noastră îmbină tehnicile clasice de reformer cu mișcarea funcțională contemporană, concentrându-se pe aliniere, respirație și efort conștient într-un sanctuar rafinat.",
             "link": "Află mai multe despre noi"
         }
     },
     "location": {
         "eyebrow": "Găsește-ne",
-        "directions": "Obține Indicații"
+        "directions": "Google Maps",
+        "waze": "Waze"
+    },
+    "faq": {
+        "eyebrow": "Întrebări Frecvente",
+        "headline": "Tot ce trebuie să știi înainte de prima ședință",
+        "items": [
+            {
+                "question": "Am nevoie de experiență anterioară în Pilates Reformer?",
+                "answer": "Nu. Fiecare ședință este adaptată nivelului și obiectivelor tale. Dacă ești la început, te ghidăm pas cu pas pe aparat, punând accent pe postură, respirație și execuție corectă."
+            },
+            {
+                "question": "Ce echipament trebuie să aduc la studio?",
+                "answer": "Recomandăm haine sport comode, mulate pe corp pentru a putea observa alinierea posturii, și șosete antiderapante (grip socks) din motive de igienă și siguranță pe Reformer."
+            },
+            {
+                "question": "Care este diferența dintre ședințele Individuale și cele Semi-Private?",
+                "answer": "Ședințele Individuale sunt 1-la-1 cu instructorul, 100% personalizate nevoilor tale (inclusiv recuperare sau obiective specifice). Ședințele Semi-Private au loc în cadru restrâns, păstrând atenția directă și corectarea fiecărei mișcări."
+            },
+            {
+                "question": "Cum îmi programez prima ședință sau un abonament?",
+                "answer": "Poți rezerva direct online prin butonul «Rezervă» (aplicația de programări) sau ne poți scrie pe WhatsApp / suna la 0786 704 688 dacă vrei recomandări înainte de a alege pachetul."
+            },
+            {
+                "question": "Cum pot reprograma sau anula o ședință?",
+                "answer": "Dacă intervine ceva neprevăzut, anunță-ne din timp prin aplicația de programări, pe WhatsApp sau telefonic, iar noi te ajutăm să reprogramăm ședința într-un interval convenabil."
+            }
+        ]
     },
     "reviews": {
         "eyebrow": "O Spun Clienții Noștri",
@@ -261,7 +288,7 @@
     },
     "cookie_policy": {
         "title": "Politica de Cookie-uri",
-        "last_updated": "Ultima actualizare: Aprilie 2025",
+        "last_updated": "Ultima actualizare: Decembrie 2026",
         "intro": "Această Politică de Cookie-uri explică ce sunt cookie-urile, ce cookie-uri folosește Aluna Reformer Studio pe acest site și care sunt drepturile tale în legătură cu acestea.",
         "what_title": "Ce Sunt Cookie-urile?",
         "what_body": "Cookie-urile sunt fișiere text mici stocate pe dispozitivul tău (calculator, tabletă sau telefon) atunci când vizitezi un site web. Ele permit site-ului să rețină anumite informații despre vizita ta, cum ar fi limba preferată.",
@@ -275,16 +302,16 @@
         },
         "cookies": [
             {
-                "name": "i18next",
-                "purpose": "Reține limba preferată (română sau engleză) pentru ca aceasta să nu fie selectată din nou la fiecare vizită.",
-                "type": "Esențial",
-                "duration": "1 an"
+                "name": "i18nextLng",
+                "purpose": "Reține limba preferată (română sau engleză) în stocarea locală (localStorage) pentru ca aceasta să nu fie selectată din nou la fiecare vizită.",
+                "type": "Esențial (localStorage)",
+                "duration": "Persistent"
             },
             {
                 "name": "cookie_consent",
-                "purpose": "Înregistrează dacă ai acceptat sau refuzat această notificare privind cookie-urile, pentru a nu o afișa la fiecare vizită.",
-                "type": "Esențial",
-                "duration": "1 an"
+                "purpose": "Înregistrează dacă ai acceptat sau refuzat această notificare privind cookie-urile în stocarea locală (localStorage), pentru a nu o afișa la fiecare vizită.",
+                "type": "Esențial (localStorage)",
+                "duration": "Persistent"
             }
         ],
         "rights_title": "Drepturile Tale",
@@ -302,7 +329,7 @@
             "name_label": "Nume",
             "name_placeholder": "Numele Tău",
             "email_label": "Email",
-            "email_placeholder": "tău@email.com",
+            "email_placeholder": "nume@exemplu.ro",
             "phone_label": "Telefon",
             "phone_placeholder": "+40 700 123 456",
             "class_label": "CE ȘEDINȚE TE INTERESEAZĂ?",
@@ -315,14 +342,14 @@
         "validation": {
             "required": "Acest câmp este obligatoriu",
             "name_min": "Numele trebuie să aibă cel puțin 2 caractere",
-            "email_invalid": "Te rog introduce un email valid",
-            "phone_invalid": "Te rog introduce un număr de telefon valid"
+            "email_invalid": "Te rugăm să introduci un email valid",
+            "phone_invalid": "Te rugăm să introduci un număr de telefon valid"
         },
         "states": {
             "success_title": "Mulțumim!",
             "success_message": "Am primit cererea ta și te vom contacta în decurs de 24 de ore.",
-            "error_title": "Oops!",
-            "error_message": "Ceva a mers greșit. Te rog încearcă din nou."
+            "error_title": "Eroare",
+            "error_message": "Ceva nu a mers bine. Te rugăm să încerci din nou."
         },
         "actions": {
             "retry": "Încearcă din Nou",

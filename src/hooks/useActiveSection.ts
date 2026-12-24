@@ -1,25 +1,37 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { scrollTo } from '../lib/lenis';
 
-const SECTION_IDS = ['home', 'about', 'classes', 'gallery'] as const;
+const SECTION_IDS = ['home', 'about', 'schedule', 'pricing', 'reviews'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 export function scrollToSection(id: string) {
     if (id === 'home') {
-        scrollTo(0);
+        if (scrollTo) {
+            scrollTo(0);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
     }
     const el = document.getElementById(id);
     if (el) {
-        const offset = window.innerWidth < 768 ? -120 : -160;
+        const offset = window.innerWidth < 768 ? -104 : -132;
         scrollTo(el, { offset });
+        // Native fallback when Lenis is bypassed (prefers-reduced-motion)
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const top = el.getBoundingClientRect().top + window.scrollY + offset;
+            window.scrollTo({ top, behavior: 'auto' });
+        }
     }
 }
 
 export function useActiveSection(): SectionId {
     const [active, setActive] = useState<SectionId>('home');
+    const { pathname } = useLocation();
 
     useEffect(() => {
+        if (pathname !== '/') return;
+
         const observers: IntersectionObserver[] = [];
 
         SECTION_IDS.forEach((id) => {
@@ -30,7 +42,7 @@ export function useActiveSection(): SectionId {
                 ([entry]) => {
                     if (entry.isIntersecting) setActive(id);
                 },
-                { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+                { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
             );
 
             obs.observe(el);
@@ -38,7 +50,7 @@ export function useActiveSection(): SectionId {
         });
 
         return () => observers.forEach((o) => o.disconnect());
-    }, []);
+    }, [pathname]);
 
     return active;
 }

@@ -1,45 +1,53 @@
-import { Controller, type Control } from 'react-hook-form';
+import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
-interface PrivacyCheckboxProps {
-    control: Control<any>;
+interface PrivacyCheckboxProps<T extends FieldValues> {
+    control: Control<T>;
     isDisabled?: boolean;
 }
 
-export default function PrivacyCheckbox({ control, isDisabled }: PrivacyCheckboxProps) {
+export default function PrivacyCheckbox<T extends FieldValues>({
+    control,
+    isDisabled,
+}: PrivacyCheckboxProps<T>) {
     const { t } = useTranslation();
 
     return (
         <Controller
-            name="privacy_agreed"
+            name={'privacy_agreed' as Path<T>}
             control={control}
             rules={{ required: t('contact_modal.validation.required') }}
-            render={({ field, fieldState: { error } }) => (
+            render={({ field: { value, onChange, onBlur, name, ref }, fieldState: { error } }) => (
                 <div>
-                    <motion.label
-                        whileHover={{ x: 2 }}
-                        className="flex items-center gap-3 cursor-pointer group"
-                    >
+                    <label className="flex items-start gap-3 cursor-pointer group">
                         <input
+                            ref={ref}
                             type="checkbox"
-                            {...field}
+                            name={name}
+                            checked={Boolean(value)}
+                            onChange={(e) => onChange(e.target.checked)}
+                            onBlur={onBlur}
                             disabled={isDisabled}
-                            className="w-5 h-5 rounded border border-aluna-stone/30 accent-aluna-gold cursor-pointer group-hover:border-aluna-gold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="mt-0.5 w-4 h-4 rounded border border-aluna-charcoal/30 accent-aluna-gold-ink cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         />
-                        <span className="text-xs text-aluna-stone/75 group-hover:text-aluna-charcoal transition-colors">
+                        <span className="text-xs text-aluna-stone leading-relaxed group-hover:text-aluna-charcoal transition-colors duration-150">
                             {t('contact_modal.form.privacy_label')}{' '}
-                            <a
-                                href="/privacy"
+                            <Link
+                                to="/privacy"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-aluna-gold hover:underline font-semibold"
+                                className="text-aluna-gold-ink hover:underline font-medium"
                             >
                                 {t('contact_modal.form.privacy_link')}
-                            </a>
+                            </Link>
                         </span>
-                    </motion.label>
-                    {error && <p className="text-xs text-red-500 mt-2">{error.message}</p>}
+                    </label>
+                    {error && (
+                        <p role="alert" className="text-xs text-red-700 mt-1.5">
+                            {error.message}
+                        </p>
+                    )}
                 </div>
             )}
         />

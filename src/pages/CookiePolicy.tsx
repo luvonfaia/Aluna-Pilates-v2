@@ -18,10 +18,11 @@ export default function CookiePolicy() {
     return (
         <PageTransition>
             <Helmet>
+                <title>{t('cookie_policy.title')} | ALUNA Reformer Studio</title>
                 <link rel="canonical" href="https://alunareformerstudio.ro/cookie-policy" />
                 <meta name="robots" content="noindex, nofollow" />
             </Helmet>
-            <div className="min-h-screen bg-aluna-alabaster pt-32 pb-24">
+            <div className="min-h-screen bg-aluna-alabaster pt-36 md:pt-44 pb-24">
                 <div className="max-w-3xl mx-auto px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 24 }}
@@ -135,7 +136,7 @@ export default function CookiePolicy() {
                                 <p className="text-sm mb-2">{t('cookie_policy.contact_body')}</p>
                                 <a
                                     href="mailto:hello@alunareformerstudio.ro"
-                                    className="text-sm text-aluna-gold hover:text-aluna-earth transition-colors duration-200"
+                                    className="text-sm text-aluna-gold-ink hover:text-aluna-charcoal transition-colors duration-200 font-medium"
                                 >
                                     hello@alunareformerstudio.ro
                                 </a>
