@@ -22,9 +22,23 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
 }: ClassSelectionDropdownProps<T>) {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
+    const [openDirection, setOpenDirection] = useState<'up' | 'down'>('up');
     const [focusedIdx, setFocusedIdx] = useState(0);
     const containerRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
+
+    const computeDirection = () => {
+        const trigger = triggerRef.current;
+        if (!trigger) return 'up' as const;
+        const tRect = trigger.getBoundingClientRect();
+        const scrollParent = trigger.closest('[data-lenis-prevent]') as HTMLElement | null;
+        const bounds = scrollParent
+            ? scrollParent.getBoundingClientRect()
+            : { top: 0, bottom: window.innerHeight };
+        const spaceAbove = tRect.top - bounds.top;
+        const spaceBelow = bounds.bottom - tRect.bottom;
+        return spaceAbove >= 112 || spaceAbove >= spaceBelow ? 'up' : 'down';
+    };
 
     const classOptions: ClassOption[] = [
         { value: 'individual', label: t('pricing.individual.title') },
@@ -69,6 +83,7 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
                     if (e.key === 'ArrowDown') {
                         e.preventDefault();
                         if (!isOpen) {
+                            setOpenDirection(computeDirection());
                             setIsOpen(true);
                             setFocusedIdx(selectedIndex >= 0 ? selectedIndex : 0);
                         } else {
@@ -77,6 +92,7 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
                     } else if (e.key === 'ArrowUp') {
                         e.preventDefault();
                         if (!isOpen) {
+                            setOpenDirection(computeDirection());
                             setIsOpen(true);
                             setFocusedIdx(selectedIndex >= 0 ? selectedIndex : classOptions.length - 1);
                         } else {
@@ -93,7 +109,7 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
                         <label
                             id="modal-class-label"
                             htmlFor="modal-class-trigger"
-                            className="block text-[11px] uppercase tracking-[0.2em] text-aluna-stone font-medium mb-2"
+                            className="block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-aluna-stone font-medium mb-1.5"
                         >
                             {t('contact_modal.form.class_label')}
                         </label>
@@ -108,11 +124,14 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
                             aria-labelledby="modal-class-label modal-class-trigger"
                             aria-invalid={!!error}
                             onClick={() => {
+                                if (!isOpen) {
+                                    setOpenDirection(computeDirection());
+                                }
                                 setIsOpen((prev) => !prev);
                                 setFocusedIdx(selectedIndex >= 0 ? selectedIndex : 0);
                             }}
                             disabled={isDisabled}
-                            className={`w-full px-4 py-3 bg-white rounded-xl text-left flex justify-between items-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-200 ${
+                            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 bg-white rounded-xl text-sm text-left flex justify-between items-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-200 ${
                                 isOpen
                                     ? 'border border-aluna-gold-ink ring-1 ring-aluna-gold-ink/30 shadow-sm'
                                     : error
@@ -139,18 +158,20 @@ export default function ClassSelectionDropdown<T extends FieldValues>({
                             </motion.svg>
                         </button>
 
-                        {/* Dropdown listbox */}
+                        {/* Dropdown listbox — flips up or down automatically based on available scroll-container room */}
                         <AnimatePresence>
                             {isOpen && (
                                 <motion.div
                                     role="listbox"
                                     aria-labelledby="modal-class-label"
-                                    initial={{ opacity: 0, y: -4, scale: 0.97 }}
+                                    initial={{ opacity: 0, y: openDirection === 'up' ? 4 : -4, scale: 0.97 }}
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -4, scale: 0.97 }}
+                                    exit={{ opacity: 0, y: openDirection === 'up' ? 4 : -4, scale: 0.97 }}
                                     transition={{ duration: 0.18, ease: EASE_OUT }}
-                                    style={{ transformOrigin: 'top center' }}
-                                    className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-xl border border-aluna-charcoal/10 shadow-xl overflow-hidden z-50"
+                                    style={{ transformOrigin: openDirection === 'up' ? 'bottom center' : 'top center' }}
+                                    className={`absolute left-0 right-0 bg-white rounded-xl border border-aluna-charcoal/12 shadow-xl overflow-hidden z-50 ${
+                                        openDirection === 'up' ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+                                    }`}
                                 >
                                     <div className="p-1.5">
                                         {classOptions.map((option, index) => {
